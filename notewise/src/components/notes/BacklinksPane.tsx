@@ -1,6 +1,6 @@
 import { useNoteLinks, parseWikiLinks } from '../../hooks/useNoteLinks';
 import { useNotes } from '../../hooks/useNotes';
-import { Link, ArrowRight, X } from 'lucide-react';
+import { Link, ArrowRight } from 'lucide-react';
 import { useEffect, useMemo } from 'react';
 
 interface BacklinksPaneProps {

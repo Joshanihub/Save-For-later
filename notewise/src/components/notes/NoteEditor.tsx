@@ -12,7 +12,7 @@ import { CommentPane } from './CommentPane';
 import { ShareModal } from './ShareModal';
 import { PublishModal } from './PublishModal';
 import { BacklinksPane } from './BacklinksPane';
-import { Globe, Link as LinkIcon } from 'lucide-react';
+import { Globe } from 'lucide-react';
 
 interface NoteEditorProps {
   noteId: string;

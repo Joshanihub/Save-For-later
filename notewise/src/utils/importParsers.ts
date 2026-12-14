@@ -69,7 +69,6 @@ export async function parseZipOfMarkdown(zipBuffer: ArrayBuffer): Promise<Import
 
     const compressionMethod = view.getUint16(offset + 8, true);
     const compressedSize = view.getUint32(offset + 18, true);
-    const uncompressedSize = view.getUint32(offset + 22, true);
     const filenameLen = view.getUint16(offset + 26, true);
     const extraLen = view.getUint16(offset + 28, true);
 
@@ -88,7 +87,7 @@ export async function parseZipOfMarkdown(zipBuffer: ArrayBuffer): Promise<Import
         // Deflated — use DecompressionStream
         try {
           const stream = new Blob([dataBytes]).stream().pipeThrough(
-            new DecompressionStream('raw')
+            new DecompressionStream('deflate-raw')
           );
           const reader = stream.getReader();
           const chunks: Uint8Array[] = [];
